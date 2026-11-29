@@ -1,5 +1,7 @@
 const express = require("express")
 const app = express()
+var cors = require('cors')
+app.use(cors())
 const router = express.Router()
 
 
@@ -29,7 +31,7 @@ router.get("/songs", function(req,res){
     ]
 
 
-    res.json(song)
+    res.json(songs)
 })
 
 app.use("/api", router)
