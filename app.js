@@ -24,16 +24,35 @@ router.get("/songs", async function (req, res) {
   }
 });
 
-router.post("/songs", async function (req, res) {
-    try {
-        const song = new Song(req.body);
-        await song.save();
-        res.status(202).json(song)
-        console.log(song)
+router.get("/songs/:id", async (req, res) => {
+  try {
+    const song = await Song.findById(req.params.id);
+    res.json(song);
+  } catch (err) {
+    res.status(400).send(err);
+  }
+});
 
-    } catch (err) {
-        res.status(400).send(err);
-    }
+router.post("/songs", async function (req, res) {
+  try {
+    const song = new Song(req.body);
+    await song.save();
+    res.status(202).json(song);
+    console.log(song);
+  } catch (err) {
+    res.status(400).send(err);
+  }
+});
+
+router.put("/songs/:id", async (req, res) => {
+  try {
+    const song = req.body;
+    await Song.updateOne({ _id: req.params.id }, song);
+    console.log(song);
+    res.sendStatus(204);
+  } catch (err) {
+    res.status(400).send(err);
+  }
 });
 
 app.use("/api", router);
