@@ -1,6 +1,4 @@
 const mongoose = require("mongoose");
-mongoose.connect(
-  "mongodb+srv://savageflamingo_db_user:Mod6Tutorial@cluster0.tchboa2.mongodb.net/songsdb",
-);
+mongoose.connect(process.env.MONGODB_URI);
 
 module.exports = mongoose;
