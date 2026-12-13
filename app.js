@@ -8,10 +8,9 @@ const User = require("./models/users");
 
 const router = express.Router();
 
-
 const Song = require("./models/songs");
 
-const secret = "supersecret";
+const secret = process.env.JWT_SECRET;
 
 router.post("/user", async (req, res) => {
   if (!req.body.username || !req.body.password) {
