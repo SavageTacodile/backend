@@ -24,9 +24,53 @@ router.post("/user", async (req, res) => {
   });
   try {
     await newUser.save();
+    console.log(newUser);
     res.sendStatus(201);
   } catch (err) {
     res.status(400).send(err);
+  }
+});
+
+router.post("/auth", async (req, res) => {
+  if (!req.body.username || !req.body.password) {
+    res.status(400).json({ error: "Missing username or password" });
+    return;
+  }
+  try {
+    const user = await User.findOne({ username: req.body.username });
+    if (!user) {
+      res.status(401).json({ error: "bad username" });
+    } else if (user.password != req.body.password) {
+      res.status(401).json({ error: "Bad Password" });
+    } else {
+      const username2 = user.username;
+      const token = jwt.encode({ username: user.username }, secret);
+      const auth = 1;
+
+      res.json({
+        username2,
+        token: token,
+        auth: auth,
+      });
+    }
+  } catch (err) {
+    res.status(400).send(err);
+  }
+});
+
+router.get("/status", async (req, res) => {
+  if (!req.headers["x-auth"]) {
+    return res.status(401).json({ error: "Missing X-Auth" });
+  }
+
+  const token = req.headers["x-auth"];
+  try {
+    const decoded = jwt.decode(token, secret);
+
+    let users = User.find({}, "username status");
+    res.json(users);
+  } catch (ex) {
+    res.status(401).json({ error: "invalid jwt" });
   }
 });
 
