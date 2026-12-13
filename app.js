@@ -67,7 +67,7 @@ router.get("/status", async (req, res) => {
   try {
     const decoded = jwt.decode(token, secret);
 
-    let users = User.find({}, "username status");
+    let users = await User.find({}, "username status");
     res.json(users);
   } catch (ex) {
     res.status(401).json({ error: "invalid jwt" });
