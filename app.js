@@ -8,7 +8,7 @@ const User = require("./models/users");
 
 const router = express.Router();
 
-const bodyParser = require("body-parser");
+
 const Song = require("./models/songs");
 
 const secret = "supersecret";
