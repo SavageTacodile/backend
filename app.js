@@ -25,7 +25,7 @@ router.post("/user", async (req, res) => {
   });
   try {
     await newUser.save();
-    res.status(201);
+    res.sendStatus(201);
   } catch (err) {
     res.status(400).send(err);
   }
