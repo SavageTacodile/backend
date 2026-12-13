@@ -90,5 +90,5 @@ router.delete("/songs/:id", async (req, res) => {
   }
 });
 
-//app.use("/api", router);
-//app.listen(3000);
+app.use("/api", router);
+app.listen(3000);
